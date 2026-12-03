@@ -2,3 +2,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 .cache/
+
+/build*/
+control.dll
+control.so
+control.dylib

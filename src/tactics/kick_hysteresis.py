@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import math
+from . import native_motion
 
 
 @dataclass
@@ -59,24 +60,7 @@ class KickHysteresis:
 
         state = self._state.setdefault(player_id, PlayerKickState())
 
-        if state.active:
-            if distance <= self.exit:
-                state.far_since = None
-                return True
-            if state.far_since is None:
-                state.far_since = now
-            elapsed = now - state.far_since
-            if elapsed < self.exit_delay:
-                return True
-            state.active = False
-            state.far_since = None
-            return False
-
-        if distance <= self.enter:
-            state.active = True
-            state.far_since = None
-            return True
-        return False
+        return native_motion.in_range(state, distance, now, self.enter, self.exit, self.exit_delay)
 
     def mark_kicking(self, player_id: int) -> None:
         """Explicitly mark ``player_id`` as kicking, used by the KickBall action."""

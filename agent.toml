@@ -2,7 +2,7 @@ id = "com.champion.triad_r15full"
 version = "0.1.48"
 name = { en = "Triad Demo", zh = "涓変汉鍗忎綔 Demo" }
 logo = "/res/logo.png"
-description = "Booster Champion 3v3 match agent written in Python"
+description = "Booster Champion 3v3 agent with C++ motion control and Python tactics"
 entry = "src/main.py:SoccerSimAgent"
 debuggable = true
 

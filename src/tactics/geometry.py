@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 
+from . import native_motion
 from ..soccer_framework import BallState, Pose2D, SoccerConfig
 
 
@@ -26,29 +27,17 @@ def clamp(value: float, low: float, high: float) -> float:
 
 
 def normalize_angle(angle: float) -> float:
-    return math.atan2(math.sin(angle), math.cos(angle))
+    return native_motion.heading(angle)
 
 
 def relative_to_field(rel_x: float, rel_y: float, robot_pose: Pose2D) -> Pose2D:
-    cos_t = math.cos(robot_pose.theta)
-    sin_t = math.sin(robot_pose.theta)
-    return Pose2D(
-        x=robot_pose.x + rel_x * cos_t - rel_y * sin_t,
-        y=robot_pose.y + rel_x * sin_t + rel_y * cos_t,
-        theta=0.0,
-    )
+    x, y = native_motion.transform(rel_x, rel_y, robot_pose, True)
+    return Pose2D(x, y, 0.)
 
 
 def field_to_relative(field_x: float, field_y: float, robot_pose: Pose2D) -> Pose2D:
-    dx = field_x - robot_pose.x
-    dy = field_y - robot_pose.y
-    cos_t = math.cos(robot_pose.theta)
-    sin_t = math.sin(robot_pose.theta)
-    return Pose2D(
-        x=dx * cos_t + dy * sin_t,
-        y=-dx * sin_t + dy * cos_t,
-        theta=0.0,
-    )
+    x, y = native_motion.transform(field_x, field_y, robot_pose, False)
+    return Pose2D(x, y, 0.)
 
 
 class TeamFieldFrame:
