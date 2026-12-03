@@ -1,0 +1,11 @@
+id = "com.champion.triad_r15full"
+version = "0.1.48"
+name = { en = "Triad Demo", zh = "涓変汉鍗忎綔 Demo" }
+logo = "/res/logo.png"
+description = "Booster Champion 3v3 match agent written in Python"
+entry = "src/main.py:SoccerSimAgent"
+debuggable = true
+
+[requirements]
+min_api_level = 10700
+models = [ "Booster T1", "Booster K1" ]

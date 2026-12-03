@@ -1,0 +1,3 @@
+# Offline decision/behavior-tree contracts only. Studio owns Agent Runtime.
+py_trees==2.4.0
+pytest==8.3.5
